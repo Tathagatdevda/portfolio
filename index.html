@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tathagat Devda — UX Designer</title>
+<meta name="description" content="UX designer specializing in research-driven product design — from user surveys and empathy mapping to usability-tested interfaces. Case studies in OTT streaming, EdTech, and AI-powered SaaS." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- SCROLL PROGRESS -->
+  <div style="position:fixed; top:0; left:0; right:0; height:3px; z-index:100; background:transparent;">
+    <div id="progress-bar" style="height:100%; width:100%; background:var(--accent,#b9502e); transform:scaleX(0); transform-origin:left;"></div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor" style="position:fixed; left:0; top:0; z-index:300; pointer-events:none; opacity:0; transition:opacity 0.3s ease; will-change:transform;">
+    <div id="cursor-arrow" style="width:0; height:0; border-left:11px solid #1c1712; border-top:6px solid transparent; border-bottom:11px solid transparent; transform:rotate(-12deg); transition:border-left-color 0.3s ease;"></div>
+    <div id="cursor-pill" style="margin:7px 0 0 12px; background:#1c1712; color:#f7f3ec; font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px; white-space:nowrap; transition:background 0.3s ease, color 0.3s ease;">hello</div>
+  </div>
+
+  <!-- NAV -->
+  <nav style="position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:20px clamp(20px,5vw,64px); background:rgba(247,243,236,0.82); backdrop-filter:blur(10px); border-bottom:1px solid #e7e0d3;">
+    <a href="#top" style="font-family:'Newsreader',serif; font-size:22px; font-weight:600; letter-spacing:0.01em;">Tathagat Devda<span style="color:var(--accent,#b9502e);">.</span></a>
+    <div style="display:flex; align-items:center; gap:clamp(16px,3vw,36px); flex-wrap:wrap;">
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#process" class="nav-link">Process</a>
+      <a href="#contact" class="nav-cta">Get In Touch</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" data-cursor-label="hello · scroll" data-cursor-theme="dark" style="position:relative; overflow:hidden;">
+    <canvas id="canvas-hero" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></canvas>
+    <div style="position:relative; padding:clamp(64px,10vw,150px) clamp(20px,5vw,64px) clamp(80px,8vw,130px); display:grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap:clamp(32px,5vw,60px); max-width:1360px; margin:0 auto;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#8a8175; margin-bottom:28px; opacity:0; animation:fadeIn 0.7s ease 0.05s forwards;">
+          <span style="width:8px; height:8px; border-radius:50%; background:var(--accent,#b9502e); display:inline-block; animation:pulseDot 2.4s ease-in-out infinite;"></span>
+          UX Designer — Based in India
+        </div>
+        <h1 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(42px,6.6vw,92px); line-height:1.03; letter-spacing:-0.01em; margin:0 0 28px; max-width:14ch; opacity:0; animation:fadeIn 0.8s ease 0.15s forwards;">
+          I design products people don't have to <em id="rotating-word" style="font-style:italic; color:var(--accent,#b9502e); display:inline-block;">think</em> about.
+        </h1>
+        <p style="font-size:clamp(17px,1.5vw,20px); line-height:1.65; color:#4a443c; max-width:46ch; margin:0 0 40px; opacity:0; animation:fadeIn 0.8s ease 0.3s forwards;">
+          Research first, screens second. I turn user frustration into interfaces that feel obvious — and test them to prove it.
+        </p>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; opacity:0; animation:fadeIn 0.8s ease 0.45s forwards;">
+          <a href="#work" class="btn-primary">
+            See My Case Studies
+            <span style="transition:transform 0.25s ease;">→</span>
+          </a>
+          <a href="#contact" class="btn-secondary">
+            Get In Touch
+          </a>
+        </div>
+      </div>
+      <div style="position:relative; min-height:clamp(420px,44vw,560px);">
+        <div style="position:absolute; top:2%; right:6%; width:58%; aspect-ratio:1; border-radius:50%; border:1px dashed #d0c5b1; opacity:0.8; animation:drift 11s ease-in-out infinite;"></div>
+        <!-- wireframe browser card -->
+        <div class="card-wireframe" style="position:absolute; top:7%; left:2%; width:60%; background:#fff; border:1px solid #e7e0d3; border-radius:12px; box-shadow:0 30px 60px -35px rgba(28,23,18,0.4); transform:rotate(-4deg); opacity:0; animation:revealUp 0.7s ease 0.5s forwards;">
+          <div style="display:flex; gap:6px; padding:12px 14px; border-bottom:1px solid #efe9dc;">
+            <span style="width:8px; height:8px; border-radius:50%; background:#e7dcc8;"></span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#e7dcc8;"></span>
+            <span style="width:8px; height:8px; border-radius:50%; background:var(--accent,#b9502e); opacity:0.6;"></span>
+          </div>
+          <div style="padding:18px 16px 20px; display:flex; flex-direction:column; gap:10px;">
+            <div style="height:12px; width:55%; background:#efe9dc; border-radius:4px;"></div>
+            <div style="height:8px; width:85%; background:#f3eee2; border-radius:4px;"></div>
+            <div style="height:8px; width:70%; background:#f3eee2; border-radius:4px;"></div>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <div style="height:44px; flex:1; background:#f3eee2; border-radius:6px;"></div>
+              <div style="height:44px; flex:1; background:#f3eee2; border-radius:6px;"></div>
+            </div>
+            <div style="height:30px; width:46%; background:var(--accent,#b9502e); border-radius:6px; margin-top:6px; opacity:0.9;"></div>
+          </div>
+        </div>
+        <!-- cursor + label -->
+        <div style="position:absolute; top:46%; left:38%; z-index:3; opacity:0; animation:fadeIn 0.5s ease 1.5s forwards;">
+          <div style="animation:drift 6s ease-in-out infinite;">
+            <div style="width:0; height:0; border-left:9px solid #1c1712; border-top:5px solid transparent; border-bottom:9px solid transparent; transform:rotate(-12deg);"></div>
+            <div style="margin:6px 0 0 10px; background:#1c1712; color:#f7f3ec; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; white-space:nowrap;">user #14 · testing</div>
+          </div>
+        </div>
+        <!-- sticky note -->
+        <div class="card-sticky" style="position:absolute; top:0; right:0; width:38%; background:#f2e6bf; padding:26px 18px 20px; transform:rotate(5deg); box-shadow:0 18px 35px -22px rgba(28,23,18,0.45); opacity:0; animation:revealUp 0.7s ease 0.75s forwards;">
+          <div style="position:absolute; top:-9px; left:50%; width:56px; margin-left:-28px; height:18px; background:rgba(247,243,236,0.7); border:1px solid rgba(28,23,18,0.06); transform:rotate(-2deg);"></div>
+          <div style="font-family:'Newsreader',serif; font-style:italic; font-size:clamp(16px,1.4vw,19px); line-height:1.4; color:#4a3f28;">"Why do users do what they do?"</div>
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#a08e5f; margin-top:12px;">— every project, day 1</div>
+        </div>
+        <!-- stat card -->
+        <div class="card-stat" style="position:absolute; bottom:16%; left:0; width:42%; background:#fff; border:1px solid #e7e0d3; border-radius:12px; padding:16px 18px; box-shadow:0 24px 45px -30px rgba(28,23,18,0.35); transform:rotate(2deg); opacity:0; animation:revealUp 0.7s ease 1s forwards;">
+          <div style="display:flex; align-items:flex-end; gap:5px; height:34px; margin-bottom:10px;">
+            <div style="width:12px; height:40%; background:#e7dcc8; border-radius:3px 3px 0 0;"></div>
+            <div style="width:12px; height:65%; background:#d9cdb3; border-radius:3px 3px 0 0;"></div>
+            <div style="width:12px; height:100%; background:var(--accent,#b9502e); border-radius:3px 3px 0 0;"></div>
+          </div>
+          <div style="font-size:12.5px; font-weight:700; color:#4a443c; line-height:1.4;">Surveys &amp; empathy maps before pixels</div>
+        </div>
+        <!-- accent card -->
+        <div class="card-accent" style="position:absolute; bottom:0; right:5%; width:46%; background:var(--accent,#b9502e); border-radius:12px; padding:18px 20px; box-shadow:0 26px 50px -28px rgba(28,23,18,0.5); transform:rotate(-2deg); opacity:0; animation:revealUp 0.7s ease 1.25s forwards;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:rgba(247,243,236,0.75); margin-bottom:6px;">Tested → iterated</div>
+          <div style="font-family:'Newsreader',serif; font-size:clamp(17px,1.5vw,21px); color:#f7f3ec; line-height:1.3;">Designs that move the metrics that matter ↗</div>
+        </div>
+        <!-- floating pill -->
+        <div style="position:absolute; top:44%; right:2%; background:#f7f3ec; border:1px solid #ddd3c2; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; color:#8a8175; transform:rotate(-6deg); opacity:0; animation:revealUp 0.6s ease 1.4s forwards;">iterate ↻</div>
+        <div style="position:absolute; bottom:0; left:0; font-family:'Newsreader',serif; font-style:italic; font-size:13px; color:#a89d8c; opacity:0; animation:fadeIn 0.6s ease 1.6s forwards;">Fig. 01 — how I work, in miniature</div>
+      </div>
+    </div>
+    <div style="position:absolute; bottom:22px; left:50%; margin-left:-1px; width:2px; height:34px; overflow:hidden;">
+      <div style="width:2px; height:100%; background:var(--accent,#b9502e); animation:scrollHint 2s ease-in-out infinite;"></div>
+    </div>
+  </header>
+
+  <!-- ABOUT — Chapter 01 -->
+  <section data-reveal="1" data-cursor-label="chapter 01 · the human" data-cursor-theme="accent" class="grid-auto" style="padding:clamp(60px,8vw,110px) clamp(20px,5vw,64px); max-width:1360px; margin:0 auto; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:clamp(32px,5vw,64px); border-top:1px solid #e7e0d3; align-items:center;">
+    <div>
+      <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:16px;">
+        <span style="font-family:'Newsreader',serif; font-style:italic; font-size:15px; color:#8a8175;">Chapter 01</span>
+        <span style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent,#b9502e);">The Human</span>
+      </div>
+      <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(30px,3.4vw,44px); line-height:1.12; margin:0; max-width:11ch;">
+        Design decisions, not design guesses.
+      </h2>
+    </div>
+    <div style="max-width:52ch;">
+      <p style="font-size:18px; line-height:1.7; color:#4a443c; margin:0 0 20px;">
+        Every project starts with questions. Who are the users? What are they actually struggling with? What does the data say?
+      </p>
+      <p style="font-size:18px; line-height:1.7; color:#4a443c; margin:0 0 20px;">
+        I'm Tathagat — a UX designer from India. Research, empathy maps, wireframes, Figma, usability testing, iteration. Accessibility is a requirement, not a feature.
+      </p>
+      <p style="font-size:15.5px; line-height:1.7; color:#8a8175; margin:0; padding-top:16px; border-top:1px solid #e7e0d3;">
+        Bonus: I've studied marketing psychology — my designs move business metrics too.
+      </p>
+    </div>
+    <div style="justify-self:center; max-width:340px; width:100%;">
+      <div class="card-portrait" style="background:#fff; padding:12px 12px 14px; border-radius:6px; transform:rotate(-2deg); box-shadow:0 30px 60px -35px rgba(28,23,18,0.45);">
+        <img src="images/portrait.png" alt="Tathagat Devda, portrait by the riverside" style="width:100%; height:clamp(300px,28vw,400px); object-fit:cover; border-radius:4px; display:block;" />
+        <div style="font-family:'Newsreader',serif; font-style:italic; font-size:13.5px; color:#8a8175; text-align:center; margin-top:12px;">Tathagat, off duty — riverside, Ahmedabad</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES — Chapter 02 -->
+  <section id="work" data-cursor-label="chapter 02 · the proof" data-cursor-theme="dark" style="padding:clamp(60px,8vw,110px) clamp(20px,5vw,64px); max-width:1360px; margin:0 auto;">
+    <div data-reveal="1" style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:clamp(40px,6vw,64px);">
+      <div>
+        <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:16px;">
+          <span style="font-family:'Newsreader',serif; font-style:italic; font-size:15px; color:#8a8175;">Chapter 02</span>
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent,#b9502e);">The Proof</span>
+        </div>
+        <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(32px,4vw,52px); margin:0;">Case Studies</h2>
+      </div>
+      <p style="font-size:17px; color:#8a8175; max-width:34ch; margin:0;">Three projects, three different problems. One consistent process: research, design, test, iterate.</p>
+    </div>
+
+    <!-- Case 1 -->
+    <article data-reveal="1" class="case-card grid-auto" style="position:relative; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap:clamp(28px,5vw,56px); align-items:center; padding:clamp(28px,4vw,48px) clamp(16px,2vw,28px); border-top:1px solid #e7e0d3; border-radius:14px;">
+      <div style="position:absolute; top:18px; right:24px; font-family:'Newsreader',serif; font-size:clamp(48px,6vw,80px); color:#eee7d9; font-weight:500; line-height:1; pointer-events:none;">01</div>
+      <div style="order:1;">
+        <img src="images/ats-cover.png" alt="ATS Redesign with AI Assistant — case study cover" style="width:100%; height:clamp(240px,26vw,360px); object-fit:cover; border-radius:14px; display:block;" />
+      </div>
+      <div style="order:2;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">B2B SaaS</span>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">HR Tech</span>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">AI-Powered UX</span>
+        </div>
+        <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(26px,2.6vw,34px); margin:0 0 16px; line-height:1.15;">ATS Redesign with AI Assistant</h3>
+        <p style="font-size:16.5px; line-height:1.7; color:#4a443c; margin:0 0 18px;">Applicant tracking systems are where recruiter productivity goes to die. I redesigned the experience around an AI assistant that surfaces the right information at the right moment — so recruiters focus on people, not process.</p>
+        <p style="font-size:14.5px; line-height:1.6; color:#8a8175; margin:0 0 26px;"><strong style="color:#4a443c;">What this shows:</strong> Enterprise workflows, AI without overwhelm, information architecture at scale.</p>
+        <a href="https://www.behance.net/gallery/239936359/ATS-Redesign-with-AI-Assistant-UX-Case-Study" target="_blank" rel="noopener noreferrer" class="case-link">
+          Read the Case Study <span>→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Case 2 -->
+    <article data-reveal="1" class="case-card grid-auto" style="position:relative; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap:clamp(28px,5vw,56px); align-items:center; padding:clamp(28px,4vw,48px) clamp(16px,2vw,28px); border-top:1px solid #e7e0d3; border-radius:14px;">
+      <div style="position:absolute; top:18px; right:24px; font-family:'Newsreader',serif; font-size:clamp(48px,6vw,80px); color:#eee7d9; font-weight:500; line-height:1; pointer-events:none;">02</div>
+      <div style="order:2;">
+        <img src="images/unhad-cover.png" alt="Unhad — Hindustani Classical Music Learning Platform — case study cover" style="width:100%; height:clamp(240px,26vw,360px); object-fit:cover; border-radius:14px; display:block;" />
+      </div>
+      <div style="order:1;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">EdTech</span>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">0→1 Product Design</span>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">Cultural UX</span>
+        </div>
+        <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(26px,2.6vw,34px); margin:0 0 16px; line-height:1.15;">Unhad — Hindustani Classical Music Learning Platform</h3>
+        <p style="font-size:16.5px; line-height:1.7; color:#4a443c; margin:0 0 18px;">A digital home for an art form taught face-to-face for centuries — respectful of the guru-shishya tradition, approachable for modern learners.</p>
+        <p style="font-size:14.5px; line-height:1.6; color:#8a8175; margin:0 0 26px;"><strong style="color:#4a443c;">What this shows:</strong> 0→1 design, tradition balanced with usability, two very different user groups.</p>
+        <a href="https://www.behance.net/gallery/197287849/Unhad-Hindustani-Classical-Music-Learning-Platform" target="_blank" rel="noopener noreferrer" class="case-link">
+          Explore Unhad <span>→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Case 3 -->
+    <article data-reveal="1" class="case-card grid-auto" style="position:relative; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap:clamp(28px,5vw,56px); align-items:center; padding:clamp(28px,4vw,48px) clamp(16px,2vw,28px); border-top:1px solid #e7e0d3; border-bottom:1px solid #e7e0d3; border-radius:14px;">
+      <div style="position:absolute; top:18px; right:24px; font-family:'Newsreader',serif; font-size:clamp(48px,6vw,80px); color:#eee7d9; font-weight:500; line-height:1; pointer-events:none;">03</div>
+      <div style="order:1;">
+        <img src="images/jio-cover.png" alt="Reimagining Jio Cinema — case study cover" style="width:100%; height:clamp(240px,26vw,360px); object-fit:cover; border-radius:14px; display:block;" />
+      </div>
+      <div style="order:2;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">OTT Streaming</span>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">UX Research</span>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#efe9dc; color:#4a443c;">Usability Testing</span>
+        </div>
+        <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(26px,2.6vw,34px); margin:0 0 16px; line-height:1.15;">Reimagining Jio Cinema</h3>
+        <p style="font-size:16.5px; line-height:1.7; color:#4a443c; margin:0 0 18px;">70% of Indian streaming users are frustrated with navigation. I researched, surveyed, and usability-tested a smarter discovery and "Continue Watching" experience.</p>
+        <p style="font-size:14.5px; line-height:1.6; color:#8a8175; margin:0 0 26px;"><strong style="color:#4a443c;">What this shows:</strong> Full-cycle UX — from research questions to tested iterations.</p>
+        <a href="https://medium.com/@Tathagat8889/improving-user-experience-of-jio-cinema-ux-case-study-aaadab08e5a9" target="_blank" rel="noopener noreferrer" class="case-link">
+          Read the Full Study <span>→</span>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <!-- PROCESS — Chapter 03 -->
+  <section id="process" data-reveal="1" data-cursor-label="chapter 03 · the method" data-cursor-theme="light" style="background:#1c1712; color:#f7f3ec; padding:clamp(64px,9vw,120px) clamp(20px,5vw,64px); position:relative; overflow:hidden;">
+    <canvas id="canvas-process" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.5;"></canvas>
+    <div style="max-width:1360px; margin:0 auto; position:relative;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:clamp(48px,7vw,72px);">
+        <div>
+          <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:16px;">
+            <span style="font-family:'Newsreader',serif; font-style:italic; font-size:15px; color:#8a8175;">Chapter 03</span>
+            <span style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent,#b9502e);">The Method</span>
+          </div>
+          <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(32px,4vw,52px); margin:0;">No mystery. No magic.</h2>
+        </div>
+        <p style="font-size:17px; color:#b8ae9f; max-width:34ch; margin:0;">Just a process that keeps users at the center from the first question to the final iteration.</p>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap:0; border-top:1px solid #3a332a;">
+        <div class="process-step" style="padding:32px 28px 0 0; border-right:1px solid #3a332a;">
+          <div style="font-family:'Newsreader',serif; font-size:15px; color:var(--accent,#b9502e); font-weight:600; margin-bottom:60px; padding-top:24px;">01</div>
+          <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:26px; margin:0 0 14px;">Understand</h3>
+          <p style="font-size:15.5px; line-height:1.6; color:#b8ae9f; margin:0;">Frame the problem. Market data, competitor patterns, existing studies — before any wireframe.</p>
+        </div>
+        <div class="process-step" style="padding:32px 28px 0 28px; border-right:1px solid #3a332a;">
+          <div style="font-family:'Newsreader',serif; font-size:15px; color:var(--accent,#b9502e); font-weight:600; margin-bottom:60px; padding-top:24px;">02</div>
+          <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:26px; margin:0 0 14px;">Listen</h3>
+          <p style="font-size:15.5px; line-height:1.6; color:#b8ae9f; margin:0;">Surveys, interviews, empathy maps. Assumptions become evidence.</p>
+        </div>
+        <div class="process-step" style="padding:32px 28px 0 28px; border-right:1px solid #3a332a;">
+          <div style="font-family:'Newsreader',serif; font-size:15px; color:var(--accent,#b9502e); font-weight:600; margin-bottom:60px; padding-top:24px;">03</div>
+          <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:26px; margin:0 0 14px;">Design</h3>
+          <p style="font-size:15.5px; line-height:1.6; color:#b8ae9f; margin:0;">Wireframes to hi-fi Figma prototypes, on scalable component libraries. Accessibility baked in.</p>
+        </div>
+        <div class="process-step" style="padding:32px 0 0 28px;">
+          <div style="font-family:'Newsreader',serif; font-size:15px; color:var(--accent,#b9502e); font-weight:600; margin-bottom:60px; padding-top:24px;">04</div>
+          <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:26px; margin:0 0 14px;">Test &amp; Iterate</h3>
+          <p style="font-size:15.5px; line-height:1.6; color:#b8ae9f; margin:0;">Testing with real users drives the next round. A design is never finished, only shipped.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS — Chapter 04 -->
+  <section data-reveal="1" data-cursor-label="chapter 04 · the toolkit" data-cursor-theme="dark" style="padding:clamp(60px,8vw,110px) clamp(20px,5vw,64px); max-width:1360px; margin:0 auto;">
+    <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:16px;">
+      <span style="font-family:'Newsreader',serif; font-style:italic; font-size:15px; color:#8a8175;">Chapter 04</span>
+      <span style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent,#b9502e);">The Toolkit</span>
+    </div>
+    <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(28px,3vw,40px); margin:0 0 28px;">What I Bring</h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:1px; background:#e7e0d3; border:1px solid #e7e0d3;">
+      <div class="skill-item">
+        <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:22px; margin:0 0 14px;">UX Research</h3>
+        <p style="font-size:15.5px; line-height:1.65; color:#4a443c; margin:0;">Surveys, user interviews, empathy mapping, competitive analysis, secondary research synthesis.</p>
+      </div>
+      <div class="skill-item">
+        <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:22px; margin:0 0 14px;">Design</h3>
+        <p style="font-size:15.5px; line-height:1.65; color:#4a443c; margin:0;">Wireframing, high-fidelity UI, prototyping, design systems &amp; component libraries in Figma.</p>
+      </div>
+      <div class="skill-item">
+        <h3 style="font-family:'Newsreader',serif; font-weight:500; font-size:22px; margin:0 0 14px;">Validation</h3>
+        <p style="font-size:15.5px; line-height:1.65; color:#4a443c; margin:0;">Usability testing, iteration based on user feedback, accessibility auditing.</p>
+      </div>
+    </div>
+    <div style="margin-top:20px; display:inline-flex; align-items:center; gap:10px; padding:10px 18px; border-radius:999px; border:1px dashed #c9bfae; font-size:14px; color:#8a8175; font-weight:600;">
+      + Marketing psychology &amp; conversion awareness
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT — Epilogue -->
+  <footer id="contact" data-reveal="1" data-cursor-label="epilogue · say hi" data-cursor-theme="light" style="background:#1c1712; color:#f7f3ec; padding:clamp(64px,10vw,140px) clamp(20px,5vw,64px) clamp(40px,5vw,56px); position:relative; overflow:hidden;">
+    <canvas id="canvas-footer" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.45;"></canvas>
+    <div style="max-width:1360px; margin:0 auto; position:relative;">
+      <div style="display:flex; gap:clamp(32px,6vw,80px); flex-wrap:wrap; align-items:flex-start; justify-content:space-between; margin-bottom:40px;">
+        <div style="flex:1 1 480px; min-width:300px;">
+          <div style="font-family:'Newsreader',serif; font-style:italic; font-size:15px; color:#8a8175; margin-bottom:20px;">Epilogue</div>
+          <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:clamp(34px,5vw,64px); line-height:1.1; margin:0 0 24px; max-width:16ch;">Let's build something people actually enjoy using.</h2>
+          <p style="font-size:18px; line-height:1.65; color:#b8ae9f; max-width:48ch; margin:0 0 40px;">Fixing a frustrating product, or starting from a blank canvas? I'd love to hear about it.</p>
+          <a href="mailto:tathagat8889@gmail.com" class="footer-cta">
+            Start a Conversation <span>→</span>
+          </a>
+        </div>
+        <div class="footer-photo" style="flex:0 0 auto; background:#f7f3ec; padding:12px 12px 14px; border-radius:4px; transform:rotate(3deg); box-shadow:0 24px 50px -25px rgba(0,0,0,0.6);">
+          <img src="images/cat.png" alt="Tathagat with his cat" style="width:200px; height:240px; object-fit:cover; object-position:top; display:block; border-radius:2px;" />
+          <div style="font-family:'Newsreader',serif; font-style:italic; font-size:13px; color:#4a443c; text-align:center; margin-top:10px;">usability tester #1</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; padding-top:32px; border-top:1px solid #3a332a;">
+        <div style="font-size:14px; color:#8a8175;">© 2026 Tathagat Devda</div>
+        <div style="display:flex; gap:clamp(20px,4vw,36px); flex-wrap:wrap;">
+          <a href="https://www.behance.net/tathagatdevda" target="_blank" rel="noopener noreferrer" class="footer-link">Behance</a>
+          <a href="https://medium.com/@Tathagat8889" target="_blank" rel="noopener noreferrer" class="footer-link">Medium</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+          <a href="mailto:tathagat8889@gmail.com" class="footer-link">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
