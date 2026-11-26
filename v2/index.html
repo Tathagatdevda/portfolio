@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tathagat Devda — The Mind Behind the Screen</title>
+<meta name="description" content="Tathagat Devda, UX designer. Psychology-led product design, research, design systems, marketing and automation.">
+<meta name="theme-color" content="#ECE8DF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Familjen+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#ECE8DF;--paper:#F7F5F0;--ink:#111;--soft:#6E6A62;--line:#D6D0C4;
+  --cobalt:#2F3BFF;--blush:#F4C9B8;--night:#15161C;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Familjen Grotesk",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  --pad-x:clamp(24px,6.5vw,96px);--pad-top:clamp(96px,15vh,150px);--pad-bot:clamp(96px,14vh,130px);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink)}
+body{font:18px/1.5 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--cobalt);color:#fff}
+
+/* type */
+.mono{font:12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.k{color:var(--cobalt)}
+.display{font:400 clamp(52px,7.6vw,112px)/.96 var(--serif);letter-spacing:-.03em;margin:0}
+.h{font:400 clamp(40px,4.4vw,64px)/1 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.t{font:500 22px/1.2 var(--sans);letter-spacing:-.01em;margin:0}
+.b{margin:0;color:var(--soft);max-width:34em}
+.s{font-size:15px;line-height:1.45;margin:0;color:var(--soft)}
+
+/* horizontal machinery */
+.scroller{position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.track{display:flex;height:100%;will-change:transform}
+.panel{flex:none;height:100%;position:relative;display:flex;align-items:center;gap:clamp(48px,6vw,96px);padding:var(--pad-top) var(--pad-x) var(--pad-bot);isolation:isolate}
+.full{width:100vw}
+.panel>*{position:relative;z-index:1}
+.row,.skills,.trust,.lead{flex:none}
+
+/* background hover: spotlight + drifting dot grid */
+.panel::before,.panel::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+.panel::before{background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),var(--glow,rgba(47,59,255,.09)),transparent 62%);opacity:0;transition:opacity .5s}
+.panel:hover::before{opacity:1}
+.panel::after{inset:-24px;background-image:radial-gradient(var(--dot,rgba(17,17,17,.10)) 1px,transparent 1.2px);background-size:28px 28px;transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .6s cubic-bezier(.2,.7,.2,1);opacity:.55;-webkit-mask:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.dark{background:var(--night);color:var(--paper);--glow:rgba(244,201,184,.10);--dot:rgba(255,255,255,.09)}
+.dark .b,.dark .s{color:#B9B2A4}
+.blue{background:var(--cobalt);color:var(--paper);--glow:rgba(255,255,255,.14);--dot:rgba(255,255,255,.14)}
+
+/* cards: tilt + glare */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;transform-style:preserve-3d;position:relative}
+.tilt:hover{--ty:-6px;box-shadow:0 22px 40px -24px rgba(17,17,17,.35)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.45),transparent 60%);opacity:0;transition:opacity .35s;mix-blend-mode:soft-light}
+.tilt:hover::after{opacity:1}
+.card{background:var(--paper);border-radius:6px;padding:24px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--pad-x);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top>*{pointer-events:auto}
+.name{font:500 17px var(--sans);text-decoration:none}
+.chap{transition:opacity .3s}
+.talk{font:500 15px var(--sans);color:#fff;text-decoration:none;border:1px solid #fff;border-radius:99px;padding:9px 18px;transition:background .25s,color .25s}
+.talk:hover{background:#fff;color:#000}
+
+/* rail + walker */
+.rail{position:fixed;left:24px;right:24px;bottom:30px;height:2px;z-index:20;pointer-events:none}
+.rail .base{position:absolute;inset:0;background:rgba(17,17,17,.18);height:1px;top:.5px}
+.rail .fill{position:absolute;left:0;top:0;height:2px;background:var(--cobalt);width:0}
+.rail .dot{position:absolute;top:-4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ground);border:1.5px solid rgba(17,17,17,.35);pointer-events:auto;cursor:pointer;transition:background .3s,border-color .3s,transform .2s}
+.rail .dot.on{background:var(--cobalt);border-color:var(--cobalt)}
+.rail .dot:hover{transform:scale(1.4)}
+.rail .dot span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:5px 8px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.rail .dot:hover span{opacity:1}
+#walker{position:fixed;bottom:31px;left:0;width:48px;height:72px;z-index:21;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%}
+.bubble{position:fixed;bottom:112px;left:0;z-index:21;font:12px var(--mono);background:var(--ink);color:#fff;padding:7px 10px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.bubble.show{opacity:1;transform:none}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:50;background:var(--ground);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.loader.done{opacity:0;visibility:hidden}
+.loader div{display:grid;justify-items:center;gap:18px}
+.loader canvas{width:64px;height:96px;image-rendering:pixelated}
+
+/* chapter 0 */
+.intro{flex-direction:column;align-items:flex-start;justify-content:center;gap:28px}
+.intro .display+.display{color:var(--cobalt)}
+.hint{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:15px}
+.hint svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+
+/* chapter 1 */
+.portrait{width:clamp(260px,30vw,440px);height:min(62vh,560px);border-radius:6px;overflow:hidden;background:var(--blush);flex:none}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.portrait:hover img{transform:scale(1.04)}
+.portrait .tag{position:absolute;left:16px;bottom:16px;background:var(--paper);padding:8px 10px;border-radius:4px;z-index:2}
+.about{display:grid;gap:26px;max-width:720px}
+
+/* chapter 2 */
+.lead{width:min(520px,36vw);display:grid;gap:24px;flex:none}
+.row{display:flex;gap:24px;align-items:stretch}
+.pc{width:300px;display:grid;gap:16px;align-content:start}
+.pc svg{width:100%;height:auto;background:var(--ground);border-radius:3px}
+.pc svg .anim{transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-origin:center;transform-box:fill-box}
+.pc:hover svg .anim{transform:scale(1.18)}
+
+/* chapter 3 */
+.wc{width:clamp(240px,21vw,300px);display:grid;gap:12px;text-decoration:none;color:inherit}
+.cover{height:clamp(220px,40vh,380px);border-radius:6px;overflow:hidden;position:relative;display:grid;align-items:end;padding:20px}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wc:hover .cover img{transform:scale(1.06)}
+.mark{font:400 96px/.8 var(--serif);position:relative}
+.why{position:absolute;left:12px;right:12px;bottom:12px;background:var(--paper);color:var(--ink);border-radius:4px;padding:10px 12px;font-size:14px;transform:translateY(calc(100% + 16px));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.wc:hover .why,.wc:focus-visible .why{transform:none}
+.wc .go{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+
+/* chapter 4 */
+.skills{display:grid;grid-template-columns:repeat(4,250px);gap:14px}
+.sk{border-radius:6px;padding:22px;background:rgba(255,255,255,.06);display:grid;gap:10px;align-content:start;min-height:170px;transition:background .3s}
+.sk:hover{background:rgba(255,255,255,.11)}
+.sk.lit{background:var(--cobalt)}
+.sk .t{font-size:20px}
+
+/* chapter 5 */
+.trust{display:grid;gap:16px;width:min(1240px,78vw)}
+.proofs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pf{display:grid;gap:10px;align-content:start}
+.pf .t{font-size:21px}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.how{border:1px solid var(--line);border-radius:6px;padding:24px;display:grid;gap:12px;background:transparent}
+.how div{display:grid;grid-template-columns:90px 1fr;gap:16px;font-size:16px}
+.how b{font-weight:500}
+.how span{color:var(--soft)}
+.quotes{border:1.5px dashed var(--cobalt);border-radius:6px;padding:24px;display:grid;gap:12px;align-content:start}
+.quotes p{font:italic 26px/1.15 var(--serif);color:var(--soft);margin:0}
+
+/* chapter 6 */
+.contact{flex-direction:column;align-items:flex-start;justify-content:center;gap:34px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{font:500 19px var(--sans);text-decoration:none;border-radius:99px;padding:17px 28px;border:1px solid var(--paper);transition:transform .25s,background .25s,color .25s;display:inline-block}
+.btn.solid{background:var(--paper);color:var(--ink)}
+.btn:hover{transform:translateY(-3px)}
+.btn:not(.solid):hover{background:var(--paper);color:var(--cobalt)}
+.links{display:flex;flex-wrap:wrap;gap:22px;font-size:15px}
+.links a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s}
+.links a:hover{border-color:currentColor}
+
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+
+/* phones: stack vertically, the walker still walks */
+@media (max-width:760px){
+  .sticky{position:static;height:auto;overflow:visible}
+  .track{flex-direction:column;height:auto;transform:none!important}
+  .panel{width:100%!important;height:auto;flex-direction:column;align-items:flex-start;padding:96px 20px 110px;gap:36px}
+  .lead{width:100%!important}
+  .row,.skills,.wrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;width:calc(100% + 40px);margin:0 -20px;padding:0 20px 8px}
+  .row>*,.wrow>*,.skills>*{scroll-snap-align:start;flex:none}
+  .pc{width:78vw}.wc{width:72vw}.sk{width:70vw}
+  .portrait{width:100%;height:60vh}
+  .trust{width:100%}
+  .proofs,.lower{grid-template-columns:1fr}
+  .top{padding:16px 20px}.chap{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true"><div><canvas id="loadSprite" width="16" height="24"></canvas><p class="mono">Loading the mind · <span id="pct">0</span>%</p></div></div>
+
+<header class="top">
+  <a class="name" href="#c0" data-go="0">Tathagat Devda</a>
+  <span class="mono chap" id="chap">Chapter 0 / 6 · Intro</span>
+  <a class="talk" href="#c6" data-go="6">Let's talk</a>
+</header>
+
+<main class="scroller" id="scroller">
+ <div class="sticky">
+  <div class="track" id="track">
+
+   <section class="panel full intro" id="c0" data-name="Intro">
+     <p class="mono" style="color:var(--soft)">Tathagat Devda · UX designer</p>
+     <h1 class="display">Most designers show you screens.</h1>
+     <p class="display">I'll show you how I think.</p>
+     <p class="hint">Scroll to walk with me. Seven chapters, about four minutes.
+       <svg width="56" height="16" viewBox="0 0 56 16" fill="none" aria-hidden="true"><path d="M0 8h52M45 1l7 7-7 7" stroke="#2F3BFF" stroke-width="1.6"/></svg></p>
+   </section>
+
+   <section class="panel full" id="c1" data-name="Who's thinking">
+     <figure class="portrait tilt" style="margin:0">
+       <img src="img/portrait.webp" alt="Portrait of Tathagat Devda" width="760" height="1141">
+       <span class="tag mono">Ahmedabad · working with a team in Atlanta</span>
+     </figure>
+     <div class="about">
+       <p class="mono k">Chapter 1 · Who's thinking</p>
+       <h2 class="h">I'm Tathagat. I design for the part of the user a heatmap can't show you: what they expect, fear, notice and forget.</h2>
+       <p class="b">UX designer at Horizon Retailers Association. For years I was the only designer and the only marketer in the room, which taught me to own a problem from the first interview to the final numbers.</p>
+     </div>
+   </section>
+
+   <section class="panel" id="c2" data-name="How I think">
+     <div class="lead">
+       <p class="mono k">Chapter 2 · How I think</p>
+       <h2 class="h">Six ideas about people that shape every screen I make.</h2>
+       <p class="b">Good UX is applied psychology. These are the principles I return to, and where you'll see them in my work.</p>
+     </div>
+     <div class="row" id="principles"></div>
+   </section>
+
+   <section class="panel" id="c3" data-name="The proof">
+     <div class="lead" style="width:min(440px,32vw)">
+       <p class="mono k">Chapter 3 · The proof</p>
+       <h2 class="h">Seven projects. Each one starts with a person, not a screen.</h2>
+       <p class="b">Hover a project to see the principle behind it. Open one to read the full case study.</p>
+     </div>
+     <div class="row wrow" id="work"></div>
+   </section>
+
+   <section class="panel dark" id="c4" data-name="The range">
+     <div class="lead">
+       <p class="mono" style="color:var(--blush)">Chapter 4 · The range</p>
+       <h2 class="h">One mind, many instruments.</h2>
+       <p class="b">Most teams hire a designer, then go looking for a marketer, an automation person and someone who can write. I bring all of it to the same table.</p>
+     </div>
+     <div class="skills" id="skills"></div>
+   </section>
+
+   <section class="panel" id="c5" data-name="Trust">
+     <div class="lead" style="width:min(420px,28vw)">
+       <p class="mono k">Chapter 5 · Trust</p>
+       <h2 class="h">Claims are cheap. Here's what you can check.</h2>
+     </div>
+     <div class="trust">
+       <div class="proofs" id="proofs"></div>
+       <div class="lower">
+         <div class="how tilt">
+           <p class="mono" style="color:var(--soft);margin:0">How working with me goes</p>
+           <div><b>Week 1</b><span>Listen. Interviews, data, and the people who'll use it.</span></div>
+           <div><b>Week 2</b><span>Map. One clear problem statement and the flows that matter.</span></div>
+           <div><b>Week 3</b><span>Prototype and test with real users.</span></div>
+           <div><b>After</b><span>Ship with a system, then measure what changed.</span></div>
+         </div>
+         <div class="quotes tilt" id="quotes">
+           <p class="mono k" style="font-style:normal;margin:0">In their words</p>
+           <p>Kind words from managers, developers and clients will live here soon.</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <section class="panel full blue contact" id="c6" data-name="Your turn">
+     <p class="mono" style="color:var(--blush)">Chapter 6 · Your turn</p>
+     <h2 class="display" style="max-width:1200px">Your users are thinking something right now. Let's find out what.</h2>
+     <div class="btns">
+       <a class="btn solid" href="mailto:tathagat8889@gmail.com?subject=Let's%20talk">Email me</a>
+       <a class="btn" href="https://www.behance.net/tathagat" target="_blank" rel="noopener">See my Behance</a>
+     </div>
+     <div class="links">
+       <span>tathagat8889@gmail.com</span>
+       <a href="https://medium.com/@Tathagat8889" target="_blank" rel="noopener">Medium</a>
+       <a href="https://www.behance.net/tathagat" target="_blank" rel="noopener">Behance</a>
+       <span style="opacity:.75">Open to full-time roles and freelance projects</span>
+     </div>
+   </section>
+
+  </div>
+ </div>
+</main>
+
+<div class="rail" id="rail" aria-hidden="true"><div class="base"></div><div class="fill" id="fill"></div></div>
+<canvas id="walker" width="16" height="24" aria-hidden="true"></canvas>
+<div class="bubble" id="bubble" aria-hidden="true">Keep scrolling, I'll walk.</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- content ---------- */
+const PRINCIPLES=[
+ ["Attention is borrowed, not owned.","People decide in seconds whether something deserves them. I design the first three seconds before anything else.","Seen in · Jio Cinema · 'Attention Economy'",'<circle cx="134" cy="60" r="46" fill="none" stroke="#D6D0C4" stroke-width="1.5"/><circle cx="134" cy="60" r="28" fill="none" stroke="#D6D0C4" stroke-width="1.5"/><circle class="anim" cx="134" cy="60" r="10" fill="#2F3BFF"/>'],
+ ["Every choice costs something.","More options mean slower, shakier decisions. I remove choices until only the ones that matter are left.","Seen in · HRA Campaign Toolkit",Array.from({length:24},(_,i)=>`<circle cx="${40+(i%6)*14}" cy="${32+Math.floor(i/6)*18}" r="4" fill="#6E6A62"/>`).join('')+'<path d="M140 60h40M172 52l8 8-8 8" stroke="#111" stroke-width="1.5" fill="none"/><g class="anim"><circle cx="208" cy="48" r="8" fill="#2F3BFF"/><circle cx="208" cy="76" r="8" fill="#2F3BFF"/></g>'],
+ ["Trust comes before automation.","AI earns trust when it shows its work and lets people overrule it. The human stays in charge.","Seen in · ATS redesign · FitCoach",'<rect x="74" y="30" width="120" height="60" rx="30" fill="none" stroke="#111" stroke-width="1.5"/><path class="anim" d="M112 60l14 14 30-30" stroke="#2F3BFF" stroke-width="3" fill="none"/>'],
+ ["Progress is the best motivator.","People keep going when they can see themselves getting better. Learning products should make growth visible.","Seen in · Unhad",'<rect x="60" y="80" width="24" height="16" fill="#D6D0C4"/><rect x="96" y="66" width="24" height="30" fill="#D6D0C4"/><rect x="132" y="50" width="24" height="46" fill="#D6D0C4"/><rect class="anim" x="168" y="30" width="24" height="66" fill="#2F3BFF"/>'],
+ ["People come back for people.","Features get downloads. Recognition and belonging get return visits.","Seen in · Zoomies",'<circle cx="110" cy="60" r="32" fill="#F4C9B8"/><circle class="anim" cx="158" cy="60" r="32" fill="#2F3BFF" fill-opacity=".85"/>'],
+ ["Feel first, read second.","Visitors judge warmth and credibility before they read a word. Tone is part of the interface.","Seen in · HRA Foundation",'<path class="anim" d="M30 60c20-34 40-34 60 0s40 34 60 0 40-34 60 0 20 17 28 17" stroke="#2F3BFF" stroke-width="2.5" fill="none"/>'],
+];
+const WORK=[
+ {t:"Jio Cinema",k:"OTT app · Medium",p:"Attention is borrowed",img:"img/jio.webp",url:"https://medium.com/@Tathagat8889/improving-user-experience-of-jio-cinema-ux-case-study-aaadab08e5a9"},
+ {t:"Unhad",k:"Music learning · Behance",p:"Progress is the best motivator",img:"img/unhad.webp",url:"https://www.behance.net/gallery/197287849/Unhad-Hindustani-Classical-Music-Learning-Platform"},
+ {t:"ATS redesign with AI assistant",k:"HR SaaS · Behance",p:"Trust comes before automation",img:"img/ats.webp",url:"https://www.behance.net/gallery/239936359/ATS-Redesign-with-AI-Assistant-UX-Case-Study"},
+ {t:"HRA Campaign Toolkit",k:"Internal tool · Live",p:"Every choice costs something",mark:"Ct",bg:"var(--night)",fg:"var(--paper)",url:"https://tathagatdevda.github.io/hra-campaign-toolkit/"},
+ {t:"FitCoach CRM",k:"Coaching SaaS · In progress",p:"Trust comes before automation",mark:"Fc",bg:"var(--cobalt)",fg:"var(--paper)"},
+ {t:"Zoomies",k:"iOS social · V2 in progress",p:"People come back for people",mark:"Zm",bg:"var(--blush)",fg:"var(--ink)"},
+ {t:"HRA Foundation",k:"Non-profit website · In progress",p:"Feel first, read second",mark:"Hf",bg:"var(--night)",fg:"var(--paper)"},
+];
+const SKILLS=[["UX research & testing","I find out what people actually do, not just what they say."],["Interaction & UI design","Flows that feel obvious, prototyped early in Figma."],["Design systems","Variables, atomic components and handoff docs developers like."],["Digital marketing","I know how products get found, not only how they look."],["Automation with n8n + AI","I automate the repetitive parts of a team's week."],["Writing","I explain design decisions clearly. My case studies are on Medium."],["Pitch decks & reports","Sales decks and vendor promotion reports for HRA."],["Live music","Years on stage in Udaipur. Reading a room is a research skill."]];
+const PROOFS=[["I ship","Live tools, not just mockups.","The HRA Campaign Toolkit is built and live, and v3 is in design."],["I show my work","Public case studies.","Jio Cinema on Medium has 145 claps. Unhad and the ATS redesign are on Behance."],["I measure","Numbers after launch.","I prepare promotion performance reports for vendors like Monster Energy and Frito-Lay."],["I work across time zones","Ahmedabad to Atlanta.","Day to day with a US team. Clear async updates, no surprises."]];
+
+$('#principles').innerHTML=PRINCIPLES.map(([t,b,s,svg])=>`<article class="card pc tilt"><svg viewBox="0 0 268 120" aria-hidden="true">${svg}</svg><h3 class="t">${t}</h3><p class="s">${b}</p><p class="mono k" style="margin:0">${s}</p></article>`).join('');
+$('#work').innerHTML=WORK.map(w=>{const tag=w.url?'a':'div';const attrs=w.url?` href="${w.url}" target="_blank" rel="noopener"`:'';
+ return `<${tag} class="wc"${attrs}><div class="cover tilt" style="background:${w.bg||'var(--line)'};color:${w.fg||'var(--ink)'}">${w.img?`<img src="${w.img}" alt="${w.t} cover" loading="lazy">`:`<span class="mark">${w.mark}</span>`}<span class="why"><span class="mono k">Principle</span><br>${w.p}</span></div><p class="mono" style="color:var(--soft);margin:0">${w.k}</p><div class="go"><h3 class="t">${w.t}</h3><span class="mono k">${w.url?'Open ↗':'Soon'}</span></div></${tag}>`}).join('');
+$('#skills').innerHTML=SKILLS.map(([t,d])=>`<div class="sk tilt"><h3 class="t">${t}</h3><p class="s">${d}</p></div>`).join('');
+$('#proofs').innerHTML=PROOFS.map(([k,t,d])=>`<div class="card pf tilt"><p class="mono k" style="margin:0">${k}</p><h3 class="t">${t}</h3><p class="s">${d}</p></div>`).join('');
+
+/* ---------- pixel sprite ---------- */
+const PAL={h:'#1d1611',s:'#b07650',e:'#141414',g:'#5d6b3c',G:'#47532d',p:'#2a2e3b',P:'#1b1e27',b:'#0e0e0e'};
+const BODY=[
+"......hhhh......",
+".....hhhhhh.....",
+"....hhhhhhhh....",
+"....hhhhsssh....",
+"....hhsssssss...",
+"....hhssssess...",
+"....hhsssssss...",
+".....hssssshh...",
+"......hhhhhh....",
+".......sss......",
+".....gggggg.....",
+"....gggggggg....",
+"....gggggggg....",
+"....gggggggg....",
+"....gggggggg....",
+"....GGGGGGGG....",
+"....pppppppp...."];
+const LEGS={
+ idle:[".....pp..pp.....",".....pp..pp.....",".....pp..pp.....",".....pp..pp.....",".....pp..pp.....",".....pp..pp.....",".....bbb.bbb...."],
+ a:   [".....PP..pp.....","....PP....pp....","....PP....pp....","...PP......pp...","...PP......pp...","..PP........pp..",".bbb.........bbb"],
+ pass:["......PPp.......","......Ppp.......","......pp........","......pp........",".....pp.........","......pp........","......bbbb......"],
+ b:   [".....pp..PP.....","....pp....PP....","....pp....PP....","...pp......PP...","...pp......PP...","..pp........PP..",".bbb.........bbb"]};
+const ARMS={
+ idle:[[7,11,'G'],[7,12,'G'],[7,13,'G'],[7,14,'G'],[7,15,'s']],
+ a:[[8,11,'G'],[9,12,'G'],[10,13,'G'],[11,14,'s'],[4,12,'G'],[3,13,'G'],[2,14,'s']],
+ b:[[6,11,'G'],[5,12,'G'],[4,13,'G'],[3,14,'s'],[12,13,'s']]};
+const FRAMES=[['a','a'],['pass','idle'],['b','b'],['pass','idle']];
+function draw(ctx,legs,arms,blink,lift){
+  ctx.clearRect(0,0,16,24);
+  const rows=BODY.concat(LEGS[legs]);
+  rows.forEach((r,y)=>{[...r.padEnd(16,'.').slice(0,16)].forEach((c,x)=>{if(c==='.')return;
+    let col=PAL[c]; if(blink&&c==='e')col=PAL.s;
+    const yy=y<17?y-lift:y; ctx.fillStyle=col; ctx.fillRect(x,yy,1,1);});});
+  ARMS[arms].forEach(([x,y,c])=>{ctx.fillStyle=PAL[c];ctx.fillRect(x,y-lift,1,1);});
+}
+
+/* ---------- loader ---------- */
+const lctx=$('#loadSprite').getContext('2d');
+let lf=0,pct=0; const lt=setInterval(()=>{lf++;const f=FRAMES[lf%4];draw(lctx,f[0],f[1],false,0);},140);
+const pt=setInterval(()=>{pct=Math.min(100,pct+Math.ceil(Math.random()*9));$('#pct').textContent=pct;if(pct>=100){clearInterval(pt);setTimeout(()=>{$('#loader').classList.add('done');clearInterval(lt);showBubble();},250);}},reduce?10:45);
+
+/* ---------- horizontal scroll ---------- */
+const track=$('#track'),scroller=$('#scroller'),panels=[...document.querySelectorAll('.panel')];
+const mobile=()=>innerWidth<=760;
+let maxX=0;
+function size(){
+  if(mobile()){scroller.style.height='';maxX=0;return;}
+  maxX=Math.max(0,track.scrollWidth-innerWidth);
+  scroller.style.height=(maxX+innerHeight)+'px';
+}
+function maxScroll(){return mobile()?Math.max(1,document.documentElement.scrollHeight-innerHeight):Math.max(1,maxX);}
+function chapterStart(i){const el=panels[i];return mobile()?el.offsetTop:Math.min(el.offsetLeft,maxX);}
+
+/* rail dots */
+const rail=$('#rail');
+function buildDots(){
+  rail.querySelectorAll('.dot').forEach(d=>d.remove());
+  panels.forEach((p,i)=>{const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to '+p.dataset.name);
+    d.style.left=(chapterStart(i)/maxScroll()*100)+'%';d.innerHTML=`<span>${p.dataset.name}</span>`;
+    d.onclick=()=>go(i);rail.appendChild(d);});
+}
+function go(i){scrollTo({top:chapterStart(i),behavior:reduce?'auto':'smooth'});}
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(+a.dataset.go);}));
+
+/* trackpad sideways swipes and arrow keys move the story too */
+addEventListener('wheel',e=>{if(mobile())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX);}},{passive:false});
+addEventListener('keydown',e=>{if(mobile())return;if(e.key==='ArrowRight'){e.preventDefault();scrollBy({top:innerWidth*.6,behavior:'smooth'});}if(e.key==='ArrowLeft'){e.preventDefault();scrollBy({top:-innerWidth*.6,behavior:'smooth'});}});
+
+/* ---------- loop: smooth scroll, walker, rail, chapter ---------- */
+const wctx=$('#walker').getContext('2d'),walker=$('#walker'),fill=$('#fill'),chap=$('#chap'),bubble=$('#bubble');
+let cur=scrollY,dist=0,idleFor=0,face=1,last=performance.now(),idleT=0,lastChap=-1,blinkT=0;
+function showBubble(){bubble.classList.add('show');setTimeout(()=>bubble.classList.remove('show'),3200);}
+function frame(now){
+  const dt=Math.min(64,now-last);last=now;
+  const target=scrollY;
+  const prev=cur;
+  cur=reduce?target:cur+(target-cur)*Math.min(1,dt/1000*9);
+  if(Math.abs(target-cur)<.1)cur=target;
+  const v=cur-prev;
+  if(!mobile())track.style.transform=`translate3d(${-cur}px,0,0)`;
+  const prog=Math.min(1,Math.max(0,cur/maxScroll()));
+  fill.style.width=(prog*100)+'%';
+
+  /* walker position on the rail */
+  const railW=innerWidth-48, x=24+prog*railW-24;
+  walker.style.left=x+'px';
+  bubble.style.left=Math.min(innerWidth-230,Math.max(12,x-20))+'px';
+
+  if(Math.abs(v)>.35){
+    idleFor=0; if(v>0)face=1; else face=-1;
+    dist+=Math.abs(v);
+    const f=FRAMES[Math.floor(dist/22)%4];
+    draw(wctx,f[0],f[1],false,(Math.floor(dist/22)%2));
+  }else{
+    idleFor+=dt; idleT+=dt; blinkT+=dt;
+    const breath=Math.floor(idleT/700)%2;
+    const blink=(blinkT%3400)<140;
+    draw(wctx,'idle','idle',blink,idleFor>150?breath:0);
+  }
+  walker.style.transform=`scaleX(${face})`;
+
+  /* current chapter */
+  let c=0; panels.forEach((p,i)=>{if(cur>=chapterStart(i)-innerWidth*.35)c=i;});
+  if(c!==lastChap){lastChap=c;chap.textContent=`Chapter ${c} / 6 · ${panels[c].dataset.name}`;
+    rail.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i<=c));
+    document.querySelectorAll('.sk').forEach(s=>s.classList.remove('lit'));
+  }
+  /* skill tiles light up one by one as the walker passes through chapter 4 */
+  if(c===4&&!mobile()){const p4=panels[4];const local=(cur-chapterStart(4)+innerWidth*.5)/(p4.offsetWidth);const n=Math.floor(Math.max(0,Math.min(.999,local))*8);
+    document.querySelectorAll('.sk').forEach((s,i)=>s.classList.toggle('lit',i===n));}
+  requestAnimationFrame(frame);
+}
+
+/* ---------- hover: card tilt + glare ---------- */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('pointermove',e=>{if(reduce||e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    el.style.setProperty('--ry',((px-.5)*8).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*8).toFixed(2)+'deg');
+    el.style.setProperty('--gx',(px*100)+'%');el.style.setProperty('--gy',(py*100)+'%');});
+  el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');});
+});
+/* ---------- hover: background spotlight + dot drift per section ---------- */
+panels.forEach(p=>{
+  p.addEventListener('pointermove',e=>{if(reduce)return;const r=p.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+    p.style.setProperty('--mx',x+'px');p.style.setProperty('--my',y+'px');
+    p.style.setProperty('--px',((e.clientX/innerWidth-.5)*-14).toFixed(1)+'px');p.style.setProperty('--py',((e.clientY/innerHeight-.5)*-14).toFixed(1)+'px');});
+});
+
+let rt; function onResize(){size();buildDots();}
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(onResize,120);});
+addEventListener('load',onResize);
+onResize();
+if(document.fonts)document.fonts.ready.then(onResize);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
