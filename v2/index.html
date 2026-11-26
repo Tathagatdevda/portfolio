@@ -50,9 +50,8 @@ img{max-width:100%;display:block}
 
 /* cards: pixel hover = hard-edged lift in two steps + blinking pixel cursor */
 .tilt{position:relative;transition:transform .16s steps(2),box-shadow .16s steps(2)}
-.tilt:hover{transform:translate(-4px,-4px);box-shadow:4px 4px 0 0 var(--hard,var(--ink))}
+@media (hover:hover){.tilt:hover{transform:translate(-4px,-4px);box-shadow:4px 4px 0 0 var(--hard,var(--ink))}.tilt:hover::after{opacity:1;animation:blink .8s steps(1) infinite}}
 .tilt::after{content:"";position:absolute;top:-5px;right:-5px;width:6px;height:6px;background:var(--cobalt);opacity:0;pointer-events:none}
-.tilt:hover::after{opacity:1;animation:blink .8s steps(1) infinite}
 .dark .tilt::after{background:var(--blush)}
 @keyframes blink{50%{opacity:0}}
 .card{background:var(--paper);padding:24px}
@@ -141,7 +140,8 @@ img{max-width:100%;display:block}
 .btns{display:flex;flex-wrap:wrap;gap:14px}
 .btn{font:500 19px var(--sans);text-decoration:none;padding:17px 28px;border:2px solid var(--paper);transition:transform .16s steps(2),box-shadow .16s steps(2),background .16s steps(2),color .16s steps(2);display:inline-block}
 .btn.solid{background:var(--paper);color:var(--ink)}
-.btn:hover{transform:translate(-4px,-4px);box-shadow:4px 4px 0 0 var(--ink)}
+@media (hover:hover){.btn:hover{transform:translate(-4px,-4px);box-shadow:4px 4px 0 0 var(--ink)}}
+.segs,.swipe,.strip,.m-only{display:none}
 .btn:not(.solid):hover{background:var(--paper);color:var(--cobalt)}
 .links{display:flex;flex-wrap:wrap;gap:22px;font-size:15px}
 .links a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s}
@@ -151,17 +151,79 @@ img{max-width:100%;display:block}
 
 /* phones: stack vertically, the walker still walks */
 @media (max-width:760px){
+  body{font-size:16px}
+  .m-only{display:inline}.d-only{display:none}
+  /* solid header with story-style chapter progress */
+  .top{position:fixed;mix-blend-mode:normal;color:var(--ink);background:rgba(236,232,223,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:12px 20px 10px;flex-wrap:wrap;row-gap:9px;border-bottom:1px solid var(--line)}
+  .name{font-size:16px}
+  .talk{color:var(--ink);border:2px solid var(--ink);padding:6px 12px;font-size:14px}
+  .talk:active{background:var(--ink);color:var(--paper)}
+  .segs{display:flex;gap:4px;width:100%;order:3}
+  .segs i{flex:1;height:4px;background:var(--line);position:relative;overflow:hidden}
+  .segs i b{position:absolute;inset:0;background:var(--cobalt);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+  .chap{display:block;order:4;width:100%;font-size:11px;color:var(--soft)}
+
+  /* content flows vertically; the pixel world lives in its own strip */
   .sticky{position:static;height:auto;overflow:visible}
   .track{flex-direction:column;height:auto;transform:none!important}
-  .panel{width:100%!important;height:auto;flex-direction:column;align-items:flex-start;padding:96px 20px 110px;gap:36px}
-  .lead{width:100%!important}
-  .row,.skills,.wrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;width:calc(100% + 40px);margin:0 -20px;padding:0 20px 8px}
-  .row>*,.wrow>*,.skills>*{scroll-snap-align:start;flex:none}
-  .pc{width:78vw}.wc{width:72vw}.sk{width:70vw}
-  .portrait{width:100%;height:60vh}
+  .panel{width:100%!important;height:auto;flex-direction:column;align-items:stretch;padding:120px 20px 48px;gap:24px}
+  .panel:last-child{padding-bottom:150px}
+  .intro{min-height:calc(100svh - 92px);justify-content:center;gap:20px;padding-top:130px}
+  .intro .hint svg{transform:rotate(90deg);animation:none}
+  .display{font-size:clamp(44px,12.4vw,58px)}
+  .h{font-size:clamp(32px,9vw,40px)}
+  .lead{width:100%!important;gap:14px}
+  .b{font-size:16px}
+
+  .portrait{width:100%;height:auto;aspect-ratio:4/5}
+
+  /* principles: swipe carousel with pixel indicator */
+  .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;width:auto;margin:0 -20px;padding:4px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .row::-webkit-scrollbar{display:none}
+  .pc{width:80vw;flex:none;scroll-snap-align:center}
+  .swipe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-6px}
+  .swipe .pips{display:flex;gap:6px}
+  .swipe .pips i{width:8px;height:8px;background:var(--line)}
+  .swipe .pips i.on{background:var(--cobalt)}
+
+  /* work: full-width cards, principle always visible */
+  .row.wrow{display:grid;grid-template-columns:1fr;gap:30px;margin:0;padding:0;overflow:visible}
+  .wc{width:100%}
+  .cover{height:auto;aspect-ratio:16/10}
+  .why{transform:none;left:10px;right:auto;bottom:10px;font-size:13px;padding:7px 9px}
+
+  /* range: compact two-column grid */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .sk{min-height:0;padding:16px;gap:8px}
+  .sk .t{font-size:17px}
+  .sk .s{font-size:13.5px}
+
   .trust{width:100%}
-  .proofs,.lower{grid-template-columns:1fr}
-  .top{padding:16px 20px}.chap{display:none}
+  .proofs{grid-template-columns:1fr;gap:10px}
+  .pf{padding:20px}
+  .lower{grid-template-columns:1fr}
+  .how div{grid-template-columns:64px 1fr;font-size:15px}
+  .quotes p{font-size:22px}
+
+  .contact{min-height:calc(100svh - 92px);justify-content:center}
+  .btns{flex-direction:column;align-items:stretch}
+  .btn{text-align:center}
+  .links{gap:14px}
+
+  /* the pixel world strip */
+  .strip{display:block;position:fixed;left:0;right:0;bottom:0;height:92px;background:var(--ground);border-top:1px solid var(--line);z-index:14}
+  #world{top:auto;bottom:0;height:92px}
+  .rail{left:16px;right:16px;bottom:14px}
+  .rail .dot{display:none}
+  #walker{bottom:15px;width:32px;height:48px}
+  .bubble{bottom:100px}
+
+  /* touch feedback: pixel press */
+  .tilt:active,.btn:active{transform:translate(2px,2px);box-shadow:none}
+  .tilt:active::after{opacity:1}
+  /* reveal in pixel steps */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .45s steps(4),transform .45s steps(4)}
+  .rv.in{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -176,6 +238,7 @@ img{max-width:100%;display:block}
   <a class="name" href="#c0" data-go="0">Tathagat Devda</a>
   <span class="mono chap" id="chap">Chapter 0 / 6 · Intro</span>
   <a class="talk" href="#c6" data-go="6">Let's talk</a>
+  <div class="segs" id="segs" aria-hidden="true"></div>
 </header>
 
 <main class="scroller" id="scroller">
@@ -215,7 +278,7 @@ img{max-width:100%;display:block}
      <div class="lead" style="width:min(440px,32vw)">
        <p class="mono k">Chapter 3 · The proof</p>
        <h2 class="h">Seven projects. Each one starts with a person, not a screen.</h2>
-       <p class="b">Hover a project to see the principle behind it. Open one to read the full case study.</p>
+       <p class="b"><span class="d-only">Hover a project to see the principle behind it. Open one to read the full case study.</span><span class="m-only">Each project shows the principle behind it. Tap one to read the full case study.</span></p>
      </div>
      <div class="row wrow" id="work"></div>
    </section>
@@ -272,6 +335,7 @@ img{max-width:100%;display:block}
 </main>
 
 <div class="rail" id="rail" aria-hidden="true"><div class="base"></div><div class="fill" id="fill"></div></div>
+<div class="strip" aria-hidden="true"></div>
 <canvas id="world" aria-hidden="true"></canvas>
 <canvas id="walker" width="16" height="24" aria-hidden="true"></canvas>
 <div class="bubble" id="bubble" aria-hidden="true">Keep scrolling, I'll walk.</div>
@@ -349,7 +413,7 @@ function draw(ctx,legs,arms,blink,lift){
 
 /* ---------- pixel world: skyline, clouds, trees, lamps, people, dogs, birds + pixel hover glow ---------- */
 const world=(()=>{
-  const S=3, cv=document.getElementById('world'), ctx=cv.getContext('2d');
+  let S=3; const cv=document.getElementById('world'), ctx=cv.getContext('2d');
   let W=0,H=0,ground=0,cols=0,rows=0,heat=new Float32Array(0),layers=null,mx=-999,my=-999;
   const sp=(rows,pal)=>({w:rows[0].length,h:rows.length,rows,pal});
   const SPR={
@@ -376,17 +440,20 @@ const world=(()=>{
   function build(){
     const worldW=(maxScroll()+innerWidth)/S+200, r=rng(7);
     const L={sky:[],far:[],mid:[],near:[],people:[],birds:[]};
-    for(let x=0;x<worldW*.3;x+=r()*14+6){const h=8+Math.floor(r()*22),w=8+Math.floor(r()*12);L.far.push({x,h,w,win:r()>.4});x+=w;}
-    for(let x=20;x<worldW*.15+W;x+=60+r()*120)L.sky.push({x,y:18+r()*26,v:1.5+r()*2});
+    const m=mobile();
+    for(let x=0;x<worldW*.3;x+=r()*14+6){const h=m?6+Math.floor(r()*14):8+Math.floor(r()*22),w=8+Math.floor(r()*12);L.far.push({x,h,w,win:r()>.4});x+=w;}
+    for(let x=20;x<worldW*.15+W;x+=60+r()*120)L.sky.push({x,y:m?3+r()*6:18+r()*26,v:1.5+r()*2});
     for(let x=30;x<worldW*.65;x+=40+r()*90)L.mid.push({x,k:r()>.5?'treeA':'treeB'});
     for(let x=60;x<worldW;x+=50+r()*110)L.near.push({x,k:r()>.72?'lamp':(r()>.5?'bush':'treeA')});
     for(let i=0;i<Math.max(8,worldW/170);i++){const dog=r()>.78;L.people.push({x:r()*worldW,v:(r()>.5?1:-1)*(5+r()*7)*(dog?1.6:1),shirt:SHIRTS[Math.floor(r()*SHIRTS.length)],hair:r()>.3?'#1d1611':'#5a3a22',skin:['#b07650','#8a5634','#c98d62'][Math.floor(r()*3)],dog,t:r()*1000});}
-    for(let i=0;i<9;i++)L.birds.push({x:r()*worldW*.5,y:30+r()*20,v:8+r()*8,ph:r()*6,t:r()*400});
+    for(let i=0;i<9;i++)L.birds.push({x:r()*worldW*.5,y:m?9+r()*8:30+r()*20,v:8+r()*8,ph:r()*6,t:r()*400});
     layers=L;
   }
   function resize(){
-    W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;
-    ground=Math.round((innerHeight-31)/S);
+    const m=mobile(); S=m?2:3;
+    const ch=m?92:innerHeight;
+    W=Math.ceil(innerWidth/S);H=Math.ceil(ch/S);cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;
+    ground=m?H-7:Math.round((innerHeight-31)/S);
     cols=Math.ceil(W/4);rows=Math.ceil(H/4);heat=new Float32Array(cols*rows);build();
   }
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/S;my=e.clientY/S;}});
@@ -401,8 +468,8 @@ const world=(()=>{
     const decay=Math.pow(.06,sec);
     const cx=Math.floor(mx/4),cy=Math.floor(my/4);
     for(let i=0;i<heat.length;i++)heat[i]*=decay;
-    if(mx>-99&&!reduce){for(let y=cy-5;y<=cy+5;y++)for(let x=cx-5;x<=cx+5;x++){if(x<0||y<0||x>=cols||y>=rows)continue;const d=Math.hypot(x-cx,y-cy);if(d>5)continue;const i=y*cols+x;heat[i]=Math.min(1,heat[i]+(1-d/5)*.35);}}
-    const rects=panels.map(p=>{const r=p.getBoundingClientRect();return [r.left/S,r.right/S,r.top/S,r.bottom/S,p.classList.contains('dark')||p.classList.contains('blue')];});
+    if(mx>-99&&!reduce&&!mobile()){for(let y=cy-5;y<=cy+5;y++)for(let x=cx-5;x<=cx+5;x++){if(x<0||y<0||x>=cols||y>=rows)continue;const d=Math.hypot(x-cx,y-cy);if(d>5)continue;const i=y*cols+x;heat[i]=Math.min(1,heat[i]+(1-d/5)*.35);}}
+    const rects=mobile()?[]:panels.map(p=>{const r=p.getBoundingClientRect();return [r.left/S,r.right/S,r.top/S,r.bottom/S,p.classList.contains('dark')||p.classList.contains('blue')];});
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const h=heat[y*cols+x];if(h<.06)continue;
       const px=x*4+2,py=y*4+2; let dk=false; for(const r of rects){if(px>=r[0]&&px<r[1]&&py>=r[2]&&py<r[3]){dk=r[4];break;}}
       ctx.fillStyle=dk?'#ffffff':'#2F3BFF'; ctx.globalAlpha=Math.ceil(h*4)/4*.13; ctx.fillRect(x*4,y*4,3,3);}
@@ -480,7 +547,7 @@ function frame(now){
   fill.style.width=(prog*100)+'%';
 
   /* walker position on the rail */
-  const railW=innerWidth-48, x=24+prog*railW-24;
+  const rl=mobile()?16:24, ww=walker.offsetWidth||48, x=Math.max(0,rl+prog*(innerWidth-2*rl)-ww/2);
   walker.style.left=x+'px';
   bubble.style.left=Math.min(innerWidth-230,Math.max(12,x-20))+'px';
 
@@ -499,7 +566,10 @@ function frame(now){
   world.draw(cur,dt);
 
   /* current chapter */
-  let c=0; panels.forEach((p,i)=>{if(cur>=chapterStart(i)-innerWidth*.35)c=i;});
+  const lead=mobile()?innerHeight*.45:innerWidth*.35;
+  let c=0; panels.forEach((p,i)=>{if(cur>=chapterStart(i)-lead)c=i;});
+  if(mobile()){const a=chapterStart(c)-lead,bnd=c<6?chapterStart(c+1)-lead:maxScroll();const f=Math.max(0,Math.min(1,(cur-a)/Math.max(1,bnd-a)));
+    segEls.forEach((e,i)=>e.style.setProperty('--f',i<c?1:i===c?(c===6&&cur>=maxScroll()-2?1:f).toFixed(3):0));}
   if(c!==lastChap){lastChap=c;chap.textContent=`Chapter ${c} / 6 · ${panels[c].dataset.name}`;
     rail.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i<=c));
     document.querySelectorAll('.sk').forEach(s=>s.classList.remove('lit'));
@@ -508,6 +578,22 @@ function frame(now){
   if(c===4&&!mobile()){const p4=panels[4];const local=(cur-chapterStart(4)+innerWidth*.5)/(p4.offsetWidth);const n=Math.floor(Math.max(0,Math.min(.999,local))*8);
     document.querySelectorAll('.sk').forEach((s,i)=>s.classList.toggle('lit',i===n));}
   requestAnimationFrame(frame);
+}
+
+/* story segments in the phone header */
+const segEls=panels.map(()=>{const i=document.createElement('i');i.appendChild(document.createElement('b'));document.getElementById('segs').appendChild(i);return i;});
+/* swipe indicator under the principles carousel */
+const prow=document.getElementById('principles');
+const sw=document.createElement('div');sw.className='swipe';sw.setAttribute('aria-hidden','true');
+sw.innerHTML=`<div class="pips">${PRINCIPLES.map(()=>'<i></i>').join('')}</div><span class="mono" style="color:var(--soft)"><span id="pn">1</span> / ${PRINCIPLES.length} · swipe</span>`;
+prow.after(sw);
+const pips=[...sw.querySelectorAll('i')];
+function syncPips(){const cards=[...prow.children];const mid=prow.scrollLeft+prow.clientWidth/2;let k=0,best=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<best){best=d;k=i;}});pips.forEach((p,i)=>p.classList.toggle('on',i===k));document.getElementById('pn').textContent=k+1;}
+prow.addEventListener('scroll',syncPips,{passive:true});syncPips();
+/* phones: cards step in as they scroll into view */
+if(mobile()&&!reduce&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.lead,.about,.portrait,.wc,.sk,.pf,.how,.quotes,.contact>*').forEach(el=>{el.classList.add('rv');io.observe(el);});
 }
 
 let rt; function onResize(){size();buildDots();world.resize();}
